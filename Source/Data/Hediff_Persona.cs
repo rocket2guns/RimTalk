@@ -15,6 +15,7 @@ public class Hediff_Persona : Hediff
     private const string RimtalkHediff = "RimTalk_PersonaData";
     private Dictionary<string, int> _spokenThoughtTicks = new();
     private List<MemoryEntry> _memories = new();
+    private List<PawnFact> _facts = new();
     [Unsaved(false)]
     private int _lastImpressionTick = -1;
     [Unsaved(false)]
@@ -27,6 +28,13 @@ public class Hediff_Persona : Hediff
 
     public List<MemoryEntry> Memories => _memories ??= new();
     
+    public List<PawnFact> Facts => _facts ??= new();
+
+    public void SetFacts(List<PawnFact> facts)
+    {
+        _facts = PawnFactFormatter.Sanitize(facts);
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -34,6 +42,7 @@ public class Hediff_Persona : Hediff
         Scribe_Values.Look(ref TalkInitiationWeight, "TalkInitiationWeight", 1.0f);
         Scribe_Collections.Look(ref _spokenThoughtTicks, "SpokenThoughtTicks", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref _memories, "memories", LookMode.Deep);
+        Scribe_Collections.Look(ref _facts, "facts", LookMode.Deep);
         
         if (_spokenThoughtTicks == null)
         {
@@ -43,8 +52,26 @@ public class Hediff_Persona : Hediff
         {
             _memories = new List<MemoryEntry>();
         }
+        if (_facts == null)
+        {
+            _facts = new List<PawnFact>();
+        }
+        // A hand-edited save must not exceed the limits or carry line breaks into the prompt.
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            _facts = PawnFactFormatter.Sanitize(_facts);
+        }
     }
     
+    /// <summary>Returns the pawn's persona hediff, or null, without creating one.</summary>
+    public static Hediff_Persona TryGet(Pawn pawn)
+    {
+        var def = DefDatabase<HediffDef>.GetNamedSilentFail(RimtalkHediff);
+        if (pawn?.health?.hediffSet == null || def == null) return null;
+
+        return pawn.health.hediffSet.GetFirstHediffOfDef(def) as Hediff_Persona;
+    }
+
     public static Hediff_Persona GetOrAddNew(Pawn pawn)
     {
         var def = DefDatabase<HediffDef>.GetNamedSilentFail(RimtalkHediff);

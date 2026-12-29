@@ -285,6 +285,13 @@
     <RimTalk.PersonaEditor.Clear>Очистить</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>Личность</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>Воспоминания</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaEditor.TabFacts>Facts</RimTalk.PersonaEditor.TabFacts>
+    <RimTalk.Facts.Header>Facts about {0}</RimTalk.Facts.Header>
+    <RimTalk.Facts.Count>{0} of {1}</RimTalk.Facts.Count>
+    <RimTalk.Facts.Known>known</RimTalk.Facts.Known>
+    <RimTalk.Facts.KnownTooltip>Ticked: others know this and may refer to it. Unticked: only {0} knows it.</RimTalk.Facts.KnownTooltip>
+    <RimTalk.Facts.Empty>No facts yet. Add one to tell the AI something lasting about {0}.</RimTalk.Facts.Empty>
+    <RimTalk.Facts.Add>Add fact</RimTalk.Facts.Add>
     <RimTalk.PersonaPreset.Button>Пресеты</RimTalk.PersonaPreset.Button>
     <RimTalk.PersonaPreset.SaveCurrent>Сохранить текущее как пресет...</RimTalk.PersonaPreset.SaveCurrent>
     <RimTalk.PersonaPreset.SaveCurrentEmpty>Сохранить текущее как пресет (пусто)</RimTalk.PersonaPreset.SaveCurrentEmpty>
@@ -509,6 +516,7 @@
     <RimTalk.Settings.IncludeThoughts>Мысли и память</RimTalk.Settings.IncludeThoughts>
     <RimTalk.Settings.IncludePrisonerSlaveStatus>Сопротивление и волю заключенных/рабов</RimTalk.Settings.IncludePrisonerSlaveStatus>
     <RimTalk.Settings.IncludeRelations>Отношения</RimTalk.Settings.IncludeRelations>
+    <RimTalk.Settings.IncludeFacts>Facts</RimTalk.Settings.IncludeFacts>
     <RimTalk.Settings.IncludeEquipment>Снаряжение</RimTalk.Settings.IncludeEquipment>
     <RimTalk.Settings.MindAndSocial>Психология и отношения</RimTalk.Settings.MindAndSocial>
     <RimTalk.Settings.Environment>Окружающая среда</RimTalk.Settings.Environment>

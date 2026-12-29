@@ -45,6 +45,7 @@ namespace RimTalk
                 IncludeMood = true,
                 IncludeThoughts = true,
                 IncludeRelations = true,
+                IncludeFacts = true,
                 IncludeEquipment = false,
                 IncludePrisonerSlaveStatus = false,
                 
@@ -79,6 +80,7 @@ namespace RimTalk
                 IncludeMood = true,
                 IncludeThoughts = true,
                 IncludeRelations = true,
+                IncludeFacts = true,
                 IncludeEquipment = true,
                 IncludePrisonerSlaveStatus = false,
                 
@@ -113,6 +115,7 @@ namespace RimTalk
                 IncludeMood = true,
                 IncludeThoughts = true,
                 IncludeRelations = true,
+                IncludeFacts = true,
                 IncludeEquipment = true,
                 IncludePrisonerSlaveStatus = true,
                 
@@ -378,6 +381,8 @@ namespace RimTalk
                 () => Find.WindowStack.Add(new Dialog_ThoughtFilter()), "RimTalk.Settings.ThoughtFilterTitle");
             col2Listing.Gap(2f);
             CheckboxLeft(col2Listing, "RimTalk.Settings.IncludeRelations".Translate(), ref context.IncludeRelations);
+            col2Listing.Gap(2f);
+            CheckboxLeft(col2Listing, "RimTalk.Settings.IncludeFacts".Translate(), ref context.IncludeFacts);
             col2Listing.Gap(2f);
             CheckboxLeft(col2Listing, "RimTalk.Settings.IncludeEquipment".Translate(), ref context.IncludeEquipment);
             col2Listing.Gap(2f);

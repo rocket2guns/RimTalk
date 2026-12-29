@@ -6,11 +6,20 @@ namespace RimTalk.Util;
 public class JsonStreamParser<T> where T : class
 {
     private readonly StringBuilder _buffer = new();
+    private bool _pendingHasCloseBrace;
 
     public List<T> Parse(string textChunk)
     {
         _buffer.Append(textChunk);
         var newObjects = new List<T>();
+
+        // No object can close without a closing brace, so the pending text is only copied and rescanned once one has arrived.
+        if (!_pendingHasCloseBrace && (textChunk == null || textChunk.IndexOf('}') < 0))
+        {
+            return newObjects;
+        }
+        _pendingHasCloseBrace = true;
+
         string text = _buffer.ToString();
         int searchStart = 0;
         int lastSuccessfulEnd = 0;
@@ -47,6 +56,7 @@ public class JsonStreamParser<T> where T : class
         if (lastSuccessfulEnd > 0)
         {
             _buffer.Remove(0, lastSuccessfulEnd);
+            _pendingHasCloseBrace = text.IndexOf('}', lastSuccessfulEnd) >= 0;
         }
 
         return newObjects;

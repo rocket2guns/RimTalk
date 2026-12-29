@@ -31,13 +31,69 @@ public static class ScribanParser
 	}
 	public static void SetSessionVar(string key, object value) => SessionVariableStore.SetVar(key, value);
 	public static object GetSessionVar(string key) => SessionVariableStore.GetVar(key);
+    private const int MaxParsedTemplates = 256;
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Template> ParsedTemplates = new();
+    private static ScriptObject _staticImports;
+
+    /// <summary>A parsed template is immutable and every prompt entry is rendered again each conversation, so it is parsed once per distinct text.</summary>
+    private static Template ParseCached(string templateText)
+    {
+        if (ParsedTemplates.TryGetValue(templateText, out var template)) return template;
+
+        template = Template.Parse(templateText);
+        // The prompt editor previews as the player types, so the cache is dropped rather than left to grow.
+        if (ParsedTemplates.Count >= MaxParsedTemplates) ParsedTemplates.Clear();
+        ParsedTemplates[templateText] = template;
+        return template;
+    }
+
+    /// <summary>The setvar, getvar and random functions followed by the PawnUtil and CommonUtil function wrappers, built by reflection once; importing this object writes the same entries, read-only flags included, as importing each of them directly in that order.</summary>
+    private static ScriptObject StaticImports()
+    {
+        if (_staticImports != null) return _staticImports;
+
+        var imports = new ScriptObject();
+        imports.Import("setvar", new Action<string, object>(SetSessionVar));
+        imports.Import("getvar", new Func<string, object>(GetSessionVar));
+        imports.Import("random", new Func<int, int, int>((min, max) => Random.Range(min, max)));
+        imports.Import(typeof(PawnUtil), renamer: m => m.Name, filter: m => !(m is MethodInfo mi && mi.ReturnType == typeof(void)));
+        imports.Import(typeof(CommonUtil), renamer: m => m.Name, filter: m => !(m is MethodInfo mi && mi.ReturnType == typeof(void)));
+        return _staticImports = imports;
+    }
+
+    /// <summary>Parses the given entries and runs one throwaway render off the main thread, so the first conversation of a session does not pay for Scriban's JIT. Touches no game state.</summary>
+    internal static void WarmUp(List<string> templateTexts)
+    {
+        System.Threading.Tasks.Task.Run(() =>
+        {
+            try
+            {
+                for (var i = 0; i < templateTexts.Count; i++)
+                {
+                    if (!string.IsNullOrWhiteSpace(templateTexts[i])) ParseCached(templateTexts[i]);
+                }
+
+                var scriptObject = new ScriptObject();
+                scriptObject.Import(StaticImports());
+                scriptObject.Add("warm", "up");
+                var templateContext = new TemplateContext { MemberRenamer = m => m.Name };
+                templateContext.PushGlobal(scriptObject);
+                ParseCached("{{- if warm && warm != \"\" -}}{{ warm | string.upcase }}{{ for n in 1..2 }}{{ n }}{{ end }}{{- end -}}").Render(templateContext);
+            }
+            catch (Exception ex)
+            {
+                Logger.Warning($"Prompt warm-up failed: {ex.Message}");
+            }
+        });
+    }
+
     public static string Render(string templateText, PromptContext context, bool logErrors = true)
     {
         if (string.IsNullOrWhiteSpace(templateText)) return "";
         
         try
         {
-            var template = Template.Parse(templateText);
+            var template = ParseCached(templateText);
             if (template.HasErrors)
             {
                 var parseErrors = string.Join("\n", template.Messages);
@@ -58,17 +114,13 @@ public static class ScribanParser
             scriptObject.Add("map", context.Map);
             scriptObject.Add("settings", Settings.Get());
             
-            // 2.1 Session variable functions (cross-entry variables)
-			scriptObject.Import("setvar", new Action<string, object>(SetSessionVar));
-			scriptObject.Import("getvar", new Func<string, object>(GetSessionVar));
-			scriptObject.Import("random", new Func<int, int, int>((min, max) => Random.Range(min, max)));
+            // 2.1 Session variable functions (cross-entry variables) are the first entries of StaticImports
 
             // 2. IMPORT UTILITIES (Extension Methods support)
             // This allows: {{ pawn | IsTalkEligible }} or {{ GetRole pawn }}
             // We force PascalCase to match the UI list and TemplateContext settings
-            scriptObject.Import(typeof(PawnUtil), renamer: m => m.Name, filter: m => !(m is MethodInfo mi && mi.ReturnType == typeof(void)));
-            scriptObject.Import(typeof(CommonUtil), renamer: m => m.Name, filter: m => !(m is MethodInfo mi && mi.ReturnType == typeof(void)));
-            
+            scriptObject.Import(StaticImports());
+
             // 2.5 USEFUL STATIC CLASSES
             scriptObject.Add("PawnsFinder", typeof(PawnsFinder));
             scriptObject.Add("Find", typeof(Find));
@@ -309,6 +361,7 @@ public static class ScribanParser
             "mood" => pawn.needs?.mood?.MoodString ?? "",
             "moodpercent" => pawn.needs?.mood != null ? Mathf.RoundToInt(pawn.needs.mood.CurLevelPercentage * 100).ToString() : "",
             "personality" => Cache.Get(pawn)?.Personality ?? "",
+            "facts" => ContextBuilder.GetFactsContext(pawn, PromptService.InfoLevel.Normal) ?? "",
             "profile" => PromptService.CreatePawnContext(pawn, PromptService.InfoLevel.Normal) ?? "",
             "backstory" => ContextBuilder.GetBackstoryContext(pawn, PromptService.InfoLevel.Normal) ?? "",
             "traits" => ContextBuilder.GetTraitsContext(pawn, PromptService.InfoLevel.Normal) ?? "",

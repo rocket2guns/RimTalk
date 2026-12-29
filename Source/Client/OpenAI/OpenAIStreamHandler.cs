@@ -25,6 +25,47 @@ public class OpenAIStreamHandler(Action<string> onContentReceived)
     // Called by the HTTP stream reader. Kept as ReceiveData so existing addon patches still apply.
     public bool FeedBytes(byte[] data, int dataLength) => ReceiveData(data, dataLength);
 
+#if V1_7
+    /// <summary>Same line handling as the net48 body below, decoding into a pooled buffer and handing ProcessLine one string per line.</summary>
+    protected bool ReceiveData(byte[] data, int dataLength)
+    {
+        if (data == null || dataLength == 0) return false;
+
+        var chars = System.Buffers.ArrayPool<char>.Shared.Rent(_decoder.GetCharCount(data, 0, dataLength, false));
+        try
+        {
+            var decoded = chars.AsSpan(0, _decoder.GetChars(data, 0, dataLength, chars, 0, false));
+            _allReceivedData.Append(decoded);
+
+            while (true)
+            {
+                var lineEnd = decoded.IndexOf('\n');
+                if (lineEnd < 0) break;
+                var line = decoded[..lineEnd];
+                decoded = decoded[(lineEnd + 1)..];
+
+                if (_buffer.Length > 0)
+                {
+                    _buffer.Append(line);
+                    var joined = _buffer.ToString();
+                    _buffer.Clear();
+                    ProcessLine(joined.Trim());
+                }
+                else if (!line.IsEmpty)
+                {
+                    ProcessLine(line.Trim().ToString());
+                }
+            }
+
+            _buffer.Append(decoded);
+        }
+        finally
+        {
+            System.Buffers.ArrayPool<char>.Shared.Return(chars);
+        }
+        return true;
+    }
+#else
     protected bool ReceiveData(byte[] data, int dataLength)
     {
         if (data == null || dataLength == 0) return false;
@@ -52,6 +93,7 @@ public class OpenAIStreamHandler(Action<string> onContentReceived)
         }
         return true;
     }
+#endif
 
     public void Flush()
     {
@@ -72,6 +114,9 @@ public class OpenAIStreamHandler(Action<string> onContentReceived)
 
         try
         {
+#if V1_7
+            if (TryProcessChunkFields(jsonData)) return;
+#endif
             var openAIChunk = JsonUtil.DeserializeFromJson<OpenAIStreamChunk>(jsonData);
 
             if (openAIChunk?.Error != null)
@@ -120,6 +165,47 @@ public class OpenAIStreamHandler(Action<string> onContentReceived)
             Logger.Warning($"Failed to parse stream chunk: {ex.Message}\nJSON: {jsonData}");
         }
     }
+
+#if V1_7
+    /// <summary>Applies an ordinary chunk exactly as the serializer path below would, without the serializer; false sends the chunk down that path.</summary>
+    private bool TryProcessChunkFields(string jsonData)
+    {
+        // JsonUtil.Sanitize strips code fences from the whole chunk, so a fence delta keeps going through it.
+        if (jsonData.Contains("```")) return false;
+        if (!OpenAIStreamChunkReader.TryRead(jsonData, _id, _object, _model, out var chunk)) return false;
+
+        if (!string.IsNullOrEmpty(chunk.Id))
+        {
+            _id = chunk.Id;
+            _object = chunk.Object;
+            _created = chunk.Created;
+            _model = chunk.Model;
+        }
+
+        if (!string.IsNullOrEmpty(chunk.Content))
+        {
+            _fullText.Append(chunk.Content);
+            onContentReceived?.Invoke(chunk.Content);
+        }
+
+        if (!string.IsNullOrEmpty(chunk.FinishReason))
+        {
+            _finishReason = chunk.FinishReason;
+        }
+
+        if (chunk.HasUsage)
+        {
+            _usage = new Usage
+            {
+                PromptTokens = chunk.PromptTokens,
+                CompletionTokens = chunk.CompletionTokens,
+                TotalTokens = chunk.TotalTokens
+            };
+        }
+
+        return true;
+    }
+#endif
 
     public string GetFullText() => _fullText.ToString();
     

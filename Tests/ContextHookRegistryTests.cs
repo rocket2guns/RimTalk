@@ -21,6 +21,15 @@ public class ContextHookRegistryTests : IDisposable
     }
 
     [Fact]
+    public void Facts_IsARegisteredPawnCategory()
+    {
+        var category = ContextCategories.TryGetPawnCategory("facts");
+        Assert.NotNull(category);
+        Assert.Equal(ContextCategories.Pawn.Facts.Key, category.Value.Key);
+        Assert.Contains(ContextCategories.Pawn.All, c => c.Key == "facts");
+    }
+
+    [Fact]
     public void ApplyPawnHooks_FaultyAddonThrows_CatchesAndReturnsOriginalValue()
     {
         var pawn = new Pawn { Name = "TestColonist" };

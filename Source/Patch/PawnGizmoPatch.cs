@@ -45,11 +45,42 @@ namespace RimTalk.Patch
                 }
             }
 
+            // GetGizmos runs several times a frame while the pawn is selected, so both commands are reused.
+            RefreshCachedGizmos(targetPawn);
+
             // Chat gizmo — player talks to this pawn
-            yield return new Command_Action
+            yield return _chatGizmo;
+
+            // Announce gizmo — pawn announces to nearby, no player involved
+            if (allowAnnouncement)
             {
-                defaultLabel = "RimTalk.Gizmo.ChatWithTarget".Translate(targetPawn.LabelShort),
-                defaultDesc = "RimTalk.Gizmo.ChatWithTargetDesc".Translate(targetPawn.LabelShort),
+                yield return _announceGizmo;
+            }
+        }
+
+        private static Command_Action _chatGizmo, _announceGizmo;
+        private static Pawn _gizmoPawn;
+        private static string _gizmoPawnLabel;
+        private static LoadedLanguage _gizmoLanguage;
+
+        private static void RefreshCachedGizmos(Pawn targetPawn)
+        {
+            var label = targetPawn.LabelShort;
+            var language = LanguageDatabase.activeLanguage;
+            if (_chatGizmo != null && _gizmoPawn == targetPawn && _gizmoPawnLabel == label &&
+                ReferenceEquals(_gizmoLanguage, language))
+            {
+                return;
+            }
+
+            _gizmoPawn = targetPawn;
+            _gizmoPawnLabel = label;
+            _gizmoLanguage = language;
+
+            _chatGizmo = new Command_Action
+            {
+                defaultLabel = "RimTalk.Gizmo.ChatWithTarget".Translate(label),
+                defaultDesc = "RimTalk.Gizmo.ChatWithTargetDesc".Translate(label),
                 icon = ChatGizmoIcon,
                 action = () =>
                 {
@@ -59,20 +90,16 @@ namespace RimTalk.Patch
                 }
             };
 
-            // Announce gizmo — pawn announces to nearby, no player involved
-            if (allowAnnouncement)
+            _announceGizmo = new Command_Action
             {
-                yield return new Command_Action
+                defaultLabel = CachedAnnounceLabel,
+                defaultDesc = "RimTalk.Gizmo.AnnounceDesc".Translate(label),
+                icon = AnnounceGizmoIcon,
+                action = () =>
                 {
-                    defaultLabel = CachedAnnounceLabel,
-                    defaultDesc = "RimTalk.Gizmo.AnnounceDesc".Translate(targetPawn.LabelShort),
-                    icon = AnnounceGizmoIcon,
-                    action = () =>
-                    {
-                        Find.WindowStack.Add(new CustomDialogueWindow(targetPawn, targetPawn, DialogueMode.Announce));
-                    }
-                };
-            }
+                    Find.WindowStack.Add(new CustomDialogueWindow(targetPawn, targetPawn, DialogueMode.Announce));
+                }
+            };
         }
     }
 }

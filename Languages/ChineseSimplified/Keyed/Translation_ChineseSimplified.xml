@@ -282,6 +282,13 @@ Scriban 魔法 (动态内容)
     <RimTalk.PersonaEditor.Clear>清除</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>人格</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>记忆与指令</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaEditor.TabFacts>Facts</RimTalk.PersonaEditor.TabFacts>
+    <RimTalk.Facts.Header>Facts about {0}</RimTalk.Facts.Header>
+    <RimTalk.Facts.Count>{0} of {1}</RimTalk.Facts.Count>
+    <RimTalk.Facts.Known>known</RimTalk.Facts.Known>
+    <RimTalk.Facts.KnownTooltip>Ticked: others know this and may refer to it. Unticked: only {0} knows it.</RimTalk.Facts.KnownTooltip>
+    <RimTalk.Facts.Empty>No facts yet. Add one to tell the AI something lasting about {0}.</RimTalk.Facts.Empty>
+    <RimTalk.Facts.Add>Add fact</RimTalk.Facts.Add>
     <RimTalk.PersonaPreset.Button>预设</RimTalk.PersonaPreset.Button>
     <RimTalk.PersonaPreset.SaveCurrent>将当前内容存为预设...</RimTalk.PersonaPreset.SaveCurrent>
     <RimTalk.PersonaPreset.SaveCurrentEmpty>将当前内容存为预设（内容为空）</RimTalk.PersonaPreset.SaveCurrentEmpty>
@@ -506,6 +513,7 @@ Scriban 魔法 (动态内容)
     <RimTalk.Settings.IncludeThoughts>想法和记忆</RimTalk.Settings.IncludeThoughts>
     <RimTalk.Settings.IncludePrisonerSlaveStatus>囚犯/奴隶的抵抗和意志</RimTalk.Settings.IncludePrisonerSlaveStatus>
     <RimTalk.Settings.IncludeRelations>人际关系</RimTalk.Settings.IncludeRelations>
+    <RimTalk.Settings.IncludeFacts>Facts</RimTalk.Settings.IncludeFacts>
     <RimTalk.Settings.IncludeEquipment>装备</RimTalk.Settings.IncludeEquipment>
     <RimTalk.Settings.MindAndSocial>心理与社交</RimTalk.Settings.MindAndSocial>
     <RimTalk.Settings.Environment>环境</RimTalk.Settings.Environment>

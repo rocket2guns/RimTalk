@@ -97,7 +97,10 @@ public static class PromptService
             
             // Preserve Harmony patches on CreatePawnContext while safely replacing leading LabelShort with unique alias
             if (hasUniqueAlias && !string.IsNullOrEmpty(pawn.LabelShort) && pawnContext.StartsWith(pawn.LabelShort))
+            {
                 pawnContext = displayName + pawnContext.Substring(pawn.LabelShort.Length);
+                pawnContext = pawnContext.Replace("Private to " + pawn.LabelShort + " (", "Private to " + displayName + " (");
+            }
 
             pawnContext = CommonUtil.StripFormattingTags(pawnContext);
 
@@ -332,6 +335,7 @@ public static class PromptService
 
         var personality = Cache.Get(pawn)?.Personality;
         AppendWithHook(sb, pawn, ContextCategories.Pawn.Personality, personality != null ? $"Personality: {personality}" : null);
+        AppendWithHook(sb, pawn, ContextCategories.Pawn.Facts, ContextBuilder.GetFactsContext(pawn, infoLevel));
 
         // Stop here for invaders
         if (pawn.IsEnemy())

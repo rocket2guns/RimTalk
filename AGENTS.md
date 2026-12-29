@@ -1,6 +1,6 @@
 # RimTalk Agent Guidelines
 
-RimWorld mod (C#, Harmony) that generates AI pawn dialogue. Targets RimWorld 1.5 and 1.6 from one codebase (`#if V1_5` for version splits); 1.7 loads the 1.6 build.
+RimWorld mod (C#, Harmony) that generates AI pawn dialogue. Targets RimWorld 1.5 and 1.6 (net48) and 1.7 (net10, Harmony 3) from one codebase (`#if V1_5` for version splits).
 
 If `AGENTS.local.md` exists, read it and follow it; it holds personal local rules (not committed) and overrides this file.
 
@@ -15,6 +15,7 @@ No game install needed; the project references `Krafs.Rimworld.Ref` by default. 
 ```
 dotnet build RimTalk.csproj -c Release -p:GameVersion=1.5
 dotnet build RimTalk.csproj -c Release -p:GameVersion=1.6
+dotnet build RimTalk.csproj -c Release -p:GameVersion=1.7
 dotnet test Tests/RimTalk.Tests.csproj -c Release
 ```
 Delete `obj/` when switching `GameVersion` if restore picks up the wrong reference version.

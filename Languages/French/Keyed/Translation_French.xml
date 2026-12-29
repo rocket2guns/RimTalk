@@ -286,6 +286,13 @@ Conseils Cruciaux :
     <RimTalk.PersonaEditor.Clear>Effacer</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>Personnalité</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>Souvenirs</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaEditor.TabFacts>Facts</RimTalk.PersonaEditor.TabFacts>
+    <RimTalk.Facts.Header>Facts about {0}</RimTalk.Facts.Header>
+    <RimTalk.Facts.Count>{0} of {1}</RimTalk.Facts.Count>
+    <RimTalk.Facts.Known>known</RimTalk.Facts.Known>
+    <RimTalk.Facts.KnownTooltip>Ticked: others know this and may refer to it. Unticked: only {0} knows it.</RimTalk.Facts.KnownTooltip>
+    <RimTalk.Facts.Empty>No facts yet. Add one to tell the AI something lasting about {0}.</RimTalk.Facts.Empty>
+    <RimTalk.Facts.Add>Add fact</RimTalk.Facts.Add>
     <RimTalk.PersonaPreset.Button>Préréglages</RimTalk.PersonaPreset.Button>
     <RimTalk.PersonaPreset.SaveCurrent>Enregistrer le contenu actuel...</RimTalk.PersonaPreset.SaveCurrent>
     <RimTalk.PersonaPreset.SaveCurrentEmpty>Enregistrer le contenu actuel (vide)</RimTalk.PersonaPreset.SaveCurrentEmpty>
@@ -510,6 +517,7 @@ Rappelle jusqu'à 2 événements historiques les plus marquants et 2 événement
     <RimTalk.Settings.IncludeThoughts>Les pensées et la mémoire</RimTalk.Settings.IncludeThoughts>
     <RimTalk.Settings.IncludePrisonerSlaveStatus>La résistance et la volonté des prisonniers/esclaves</RimTalk.Settings.IncludePrisonerSlaveStatus>
     <RimTalk.Settings.IncludeRelations>Les relations</RimTalk.Settings.IncludeRelations>
+    <RimTalk.Settings.IncludeFacts>Facts</RimTalk.Settings.IncludeFacts>
     <RimTalk.Settings.IncludeEquipment>L'équipement</RimTalk.Settings.IncludeEquipment>
     <RimTalk.Settings.MindAndSocial>Psychologie et relations</RimTalk.Settings.MindAndSocial>
     <RimTalk.Settings.Environment>Environnement</RimTalk.Settings.Environment>

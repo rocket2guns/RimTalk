@@ -344,6 +344,20 @@ public static class ContextBuilder
         return RelationsService.GetRelationsString(pawn);
     }
 
+    public static string GetFactsContext(Pawn pawn, PromptService.InfoLevel infoLevel)
+    {
+        var contextSettings = Settings.Get().Context;
+        if (!contextSettings.IncludeFacts || pawn == null || pawn.IsPlayer())
+            return null;
+
+        var hediff = Hediff_Persona.TryGet(pawn);
+        if (hediff == null)
+            return null;
+
+        var facts = PawnFactFormatter.Format(pawn.LabelShort, hediff.Facts);
+        return facts.Length > 0 ? facts : null;
+    }
+
     public static string GetEquipmentContext(Pawn pawn, PromptService.InfoLevel infoLevel)
     {
         var contextSettings = Settings.Get().Context;

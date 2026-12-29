@@ -36,6 +36,12 @@ internal static class TickManagerPatch
             Stats.Update();
         }
 
+        // Above the enabled check: the mood hook tracks pawns even while RimTalk is switched off.
+        if (IsNow(UpdateCacheInterval))
+        {
+            PatchThoughtHandlerGetDistinctMoodThoughtGroups.PruneStale();
+        }
+
         if (!Settings.Get().IsEnabled || Find.CurrentMap == null)
         {
             return;

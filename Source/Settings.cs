@@ -79,7 +79,7 @@ public partial class Settings : Mod
     {
         var harmony = new Harmony("cj.rimtalk");
         _settings = GetSettings<RimTalkSettings>();
-        harmony.PatchAll();
+        harmony.PatchAll(typeof(Settings).Assembly);
         _apiSettingsHash = GetApiSettingsHash(_settings);
     }
 

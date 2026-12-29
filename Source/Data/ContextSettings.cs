@@ -22,6 +22,7 @@ namespace RimTalk.Data
         public bool IncludeMood = true;
         public bool IncludeThoughts = true;
         public bool IncludeRelations = true;
+        public bool IncludeFacts = true;
         public bool IncludeEquipment = true;
         public bool IncludePrisonerSlaveStatus = false;
 
@@ -61,6 +62,7 @@ namespace RimTalk.Data
             Scribe_Values.Look(ref IncludeMood, "IncludeMood", true);
             Scribe_Values.Look(ref IncludeThoughts, "IncludeThoughts", true);
             Scribe_Values.Look(ref IncludeRelations, "IncludeRelations", true);
+            Scribe_Values.Look(ref IncludeFacts, "IncludeFacts", true);
             Scribe_Values.Look(ref IncludeEquipment, "IncludeEquipment", true);
             Scribe_Values.Look(ref IncludePrisonerSlaveStatus, "IncludePrisonerSlaveStatus", false);
 

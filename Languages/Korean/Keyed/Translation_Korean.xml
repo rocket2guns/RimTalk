@@ -311,6 +311,13 @@ Scriban 매직 (동적 콘텐츠)
     <RimTalk.PersonaEditor.Clear>지우기</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>대화 스타일</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>기억 및 지침</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaEditor.TabFacts>Facts</RimTalk.PersonaEditor.TabFacts>
+    <RimTalk.Facts.Header>Facts about {0}</RimTalk.Facts.Header>
+    <RimTalk.Facts.Count>{0} of {1}</RimTalk.Facts.Count>
+    <RimTalk.Facts.Known>known</RimTalk.Facts.Known>
+    <RimTalk.Facts.KnownTooltip>Ticked: others know this and may refer to it. Unticked: only {0} knows it.</RimTalk.Facts.KnownTooltip>
+    <RimTalk.Facts.Empty>No facts yet. Add one to tell the AI something lasting about {0}.</RimTalk.Facts.Empty>
+    <RimTalk.Facts.Add>Add fact</RimTalk.Facts.Add>
     <RimTalk.PersonaPreset.Button>프리셋</RimTalk.PersonaPreset.Button>
     <RimTalk.PersonaPreset.SaveCurrent>현재 내용 저장...</RimTalk.PersonaPreset.SaveCurrent>
     <RimTalk.PersonaPreset.SaveCurrentEmpty>현재 내용 저장 (내용 없음)</RimTalk.PersonaPreset.SaveCurrentEmpty>
@@ -521,6 +528,7 @@ Scriban 매직 (동적 콘텐츠)
     <RimTalk.Settings.IncludeThoughts>생각 및 기억</RimTalk.Settings.IncludeThoughts>
     <RimTalk.Settings.IncludePrisonerSlaveStatus>죄수/노예 저항 및 의지</RimTalk.Settings.IncludePrisonerSlaveStatus>
     <RimTalk.Settings.IncludeRelations>관계</RimTalk.Settings.IncludeRelations>
+    <RimTalk.Settings.IncludeFacts>Facts</RimTalk.Settings.IncludeFacts>
     <RimTalk.Settings.IncludeEquipment>장비</RimTalk.Settings.IncludeEquipment>
     <RimTalk.Settings.MindAndSocial>심리 및 관계</RimTalk.Settings.MindAndSocial>
     <RimTalk.Settings.Environment>환경</RimTalk.Settings.Environment>

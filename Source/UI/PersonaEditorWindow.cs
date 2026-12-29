@@ -12,9 +12,9 @@ using Logger = RimTalk.Util.Logger;
 
 namespace RimTalk.UI;
 
-public class PersonaEditorWindow : Window
+public partial class PersonaEditorWindow : Window
 {
-    private enum EditorTab { Personality, Memories }
+    private enum EditorTab { Personality, Memories, Facts }
     private EditorTab _currentTab = EditorTab.Personality;
 
     public bool IsPersonalityTabSelected => _currentTab == EditorTab.Personality;
@@ -53,6 +53,7 @@ public class PersonaEditorWindow : Window
     private List<TabRecord> Tabs => _tabs ??= new List<TabRecord>
     {
         new TabRecord("RimTalk.PersonaEditor.TabPersonality".Translate(), () => _currentTab = EditorTab.Personality, () => _currentTab == EditorTab.Personality),
+        new TabRecord("RimTalk.PersonaEditor.TabFacts".Translate(), () => _currentTab = EditorTab.Facts, () => _currentTab == EditorTab.Facts),
         new TabRecord("RimTalk.PersonaEditor.TabMemories".Translate(), () => _currentTab = EditorTab.Memories, () => _currentTab == EditorTab.Memories)
     };
 
@@ -79,6 +80,7 @@ public class PersonaEditorWindow : Window
         _sortColumn = MemorySortColumn.Time;
         _sortAscending = false;
         _sortDirty = true;
+        LoadFacts();
     }
 
     private static bool IsValidTarget(Pawn pawn)
@@ -111,6 +113,10 @@ public class PersonaEditorWindow : Window
             if (_currentTab == EditorTab.Personality)
             {
                 DrawPersonalityTab(contentRect);
+            }
+            else if (_currentTab == EditorTab.Facts)
+            {
+                DrawFactsTab(contentRect);
             }
             else
             {
@@ -191,7 +197,7 @@ public class PersonaEditorWindow : Window
         {
             TabRecord tab = Tabs[i];
             bool isSelected = tab.Selected;
-            bool isMemoriesTab = (i == 1);
+            bool isMemoriesTab = (i == 2);
             float h = isSelected ? tabHeight : tabHeight - 3f;
             Rect tabRect = new Rect(curX, tabBaseRect.y - h, tabWidth, isSelected ? h + 2f : h);
 
@@ -348,8 +354,7 @@ public class PersonaEditorWindow : Window
 
         if (UIUtil.ButtonText(saveButton, "RimTalk.PersonaEditor.Save".Translate()))
         {
-            PersonaService.SetPersonality(_pawn, _editingPersonality.Trim());
-            PersonaService.SetTalkInitiationWeight(_pawn, _talkInitiationWeight);
+            CommitEdits();
 
             Messages.Message("RimTalk.PersonaEditor.Updated".Translate(_pawn.LabelShort), MessageTypeDefOf.TaskCompletion, false);
             Close();

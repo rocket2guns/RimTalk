@@ -312,6 +312,13 @@ Crucial Tips:
     <RimTalk.PersonaEditor.Clear>Clear</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>Personality</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>Memories</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaEditor.TabFacts>Facts</RimTalk.PersonaEditor.TabFacts>
+    <RimTalk.Facts.Header>Facts about {0}</RimTalk.Facts.Header>
+    <RimTalk.Facts.Count>{0} of {1}</RimTalk.Facts.Count>
+    <RimTalk.Facts.Known>known</RimTalk.Facts.Known>
+    <RimTalk.Facts.KnownTooltip>Ticked: others know this and may refer to it. Unticked: only {0} knows it.</RimTalk.Facts.KnownTooltip>
+    <RimTalk.Facts.Empty>No facts yet. Add one to tell the AI something lasting about {0}.</RimTalk.Facts.Empty>
+    <RimTalk.Facts.Add>Add fact</RimTalk.Facts.Add>
     <RimTalk.PersonaPreset.Button>Presets</RimTalk.PersonaPreset.Button>
     <RimTalk.PersonaPreset.SaveCurrent>Save current as preset...</RimTalk.PersonaPreset.SaveCurrent>
     <RimTalk.PersonaPreset.SaveCurrentEmpty>Save current as preset (empty)</RimTalk.PersonaPreset.SaveCurrentEmpty>
@@ -522,6 +529,7 @@ Crucial Tips:
     <RimTalk.Settings.IncludeThoughts>Thoughts &amp; Memory</RimTalk.Settings.IncludeThoughts>
     <RimTalk.Settings.IncludePrisonerSlaveStatus>Prisoner/Slave Resistance &amp; Will</RimTalk.Settings.IncludePrisonerSlaveStatus>
     <RimTalk.Settings.IncludeRelations>Relations</RimTalk.Settings.IncludeRelations>
+    <RimTalk.Settings.IncludeFacts>Facts</RimTalk.Settings.IncludeFacts>
     <RimTalk.Settings.IncludeEquipment>Equipment</RimTalk.Settings.IncludeEquipment>
     <RimTalk.Settings.MindAndSocial>Mind &amp; Social</RimTalk.Settings.MindAndSocial>
     <RimTalk.Settings.Environment>Environment</RimTalk.Settings.Environment>

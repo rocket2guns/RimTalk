@@ -285,6 +285,13 @@ Scribanマジック (動的コンテンツ)
     <RimTalk.PersonaEditor.Clear>クリア</RimTalk.PersonaEditor.Clear>
     <RimTalk.PersonaEditor.TabPersonality>性格</RimTalk.PersonaEditor.TabPersonality>
     <RimTalk.PersonaEditor.TabMemories>記憶と指針</RimTalk.PersonaEditor.TabMemories>
+    <RimTalk.PersonaEditor.TabFacts>Facts</RimTalk.PersonaEditor.TabFacts>
+    <RimTalk.Facts.Header>Facts about {0}</RimTalk.Facts.Header>
+    <RimTalk.Facts.Count>{0} of {1}</RimTalk.Facts.Count>
+    <RimTalk.Facts.Known>known</RimTalk.Facts.Known>
+    <RimTalk.Facts.KnownTooltip>Ticked: others know this and may refer to it. Unticked: only {0} knows it.</RimTalk.Facts.KnownTooltip>
+    <RimTalk.Facts.Empty>No facts yet. Add one to tell the AI something lasting about {0}.</RimTalk.Facts.Empty>
+    <RimTalk.Facts.Add>Add fact</RimTalk.Facts.Add>
     <RimTalk.PersonaPreset.Button>プリセット</RimTalk.PersonaPreset.Button>
     <RimTalk.PersonaPreset.SaveCurrent>現在の内容を保存...</RimTalk.PersonaPreset.SaveCurrent>
     <RimTalk.PersonaPreset.SaveCurrentEmpty>現在の内容を保存（内容なし）</RimTalk.PersonaPreset.SaveCurrentEmpty>
@@ -509,6 +516,7 @@ Scribanマジック (動的コンテンツ)
     <RimTalk.Settings.IncludeThoughts>思考と記憶</RimTalk.Settings.IncludeThoughts>
     <RimTalk.Settings.IncludePrisonerSlaveStatus>囚人/奴隷の抵抗と意志</RimTalk.Settings.IncludePrisonerSlaveStatus>
     <RimTalk.Settings.IncludeRelations>関係</RimTalk.Settings.IncludeRelations>
+    <RimTalk.Settings.IncludeFacts>Facts</RimTalk.Settings.IncludeFacts>
     <RimTalk.Settings.IncludeEquipment>装備</RimTalk.Settings.IncludeEquipment>
     <RimTalk.Settings.MindAndSocial>心理と関係</RimTalk.Settings.MindAndSocial>
     <RimTalk.Settings.Environment>環境</RimTalk.Settings.Environment>

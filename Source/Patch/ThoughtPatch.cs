@@ -153,6 +153,10 @@ public static class PatchThoughtHandlerGetDistinctMoodThoughtGroups
 {
     // Store last known situational thoughts per pawn
     private static readonly Dictionary<Pawn, HashSet<string>> LastSituationalThoughts = new();
+    private static readonly List<Pawn> StalePawns = new();
+
+    private static readonly Func<Thought, string> SituationalName =
+        thought => thought is Thought_Situational ? thought.def.defName : null;
 
     static void Postfix(ThoughtHandler __instance, List<Thought> outThoughts)
     {
@@ -160,50 +164,48 @@ public static class PatchThoughtHandlerGetDistinctMoodThoughtGroups
         {
             return;
         }
-        
-        if (__instance.pawn == null || !__instance.pawn.Spawned)
+
+        var pawn = __instance.pawn;
+        if (pawn == null || !pawn.Spawned)
             return;
 
-        // Get current situational thoughts
-        var currentThoughts = new HashSet<string>();
-        foreach (var thought in outThoughts)
+        if (!LastSituationalThoughts.TryGetValue(pawn, out var knownThoughts))
         {
-            if (thought is Thought_Situational)
-            {
-                currentThoughts.Add(thought.def.defName);
-            }
+            knownThoughts = new HashSet<string>();
+            LastSituationalThoughts[pawn] = knownThoughts;
         }
 
-        // Get previous thoughts for this pawn
-        if (!LastSituationalThoughts.TryGetValue(__instance.pawn, out var previousThoughts))
-        {
-            previousThoughts = new HashSet<string>();
-            LastSituationalThoughts[__instance.pawn] = previousThoughts;
-        }
+        // Runs on every mood refresh of every spawned pawn, so the set is updated in place.
+        List<Thought> newThoughts = null;
+        NameSetSync.Sync(knownThoughts, outThoughts, SituationalName, ref newThoughts);
+        if (newThoughts == null) return;
 
-        // Find new thoughts (appeared)
-        var newThoughts = currentThoughts.Except(previousThoughts).ToList();
-        foreach (var thoughtDefName in newThoughts)
+        for (var i = 0; i < newThoughts.Count; i++)
         {
-            // Get the actual thought object
-            var thought = outThoughts.FirstOrDefault(t => t.def.defName == thoughtDefName);
-            if (thought != null)
+            var thought = newThoughts[i];
+            try
             {
-                try
+                if (!(thought.MoodOffset() > 0 && pawn.InMentalState))
                 {
-                    if (!(thought.MoodOffset() > 0 && __instance.pawn.InMentalState))
-                    {
-                        ThoughtTracker.TryMarkAsProcessed(__instance.pawn, thought);
-                    }
-                }
-                catch
-                {
+                    ThoughtTracker.TryMarkAsProcessed(pawn, thought);
                 }
             }
+            catch
+            {
+            }
         }
+    }
 
-        // Update stored thoughts
-        LastSituationalThoughts[__instance.pawn] = currentThoughts;
+    /// <summary>Drops pawns that can never refresh their mood again, so the map does not keep discarded raiders and visitors alive for the session.</summary>
+    public static void PruneStale()
+    {
+        StalePawns.Clear();
+        foreach (var entry in LastSituationalThoughts)
+        {
+            if (entry.Key.Destroyed || entry.Key.Dead) StalePawns.Add(entry.Key);
+        }
+        for (var i = 0; i < StalePawns.Count; i++) LastSituationalThoughts.Remove(StalePawns[i]);
+        StalePawns.Clear();
     }
 
     public static void Clear()

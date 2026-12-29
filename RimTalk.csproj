@@ -3,7 +3,8 @@
     <PropertyGroup>
         <GameVersion Condition=" '$(GameVersion)' == '' ">1.6</GameVersion>
         <OutputType>Library</OutputType>
-        <TargetFramework>net48</TargetFramework>
+        <TargetFramework Condition=" '$(GameVersion)' != '1.7' ">net48</TargetFramework>
+        <TargetFramework Condition=" '$(GameVersion)' == '1.7' ">net10.0</TargetFramework>
         <PlatformTarget>x64</PlatformTarget>
         <RootNamespace>RimTalk</RootNamespace>
         <AssemblyName>RimTalk</AssemblyName>
@@ -15,6 +16,8 @@
         <ModFolderName>RimTalk</ModFolderName>
         <LangVersion>default</LangVersion>
         <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**</DefaultItemExcludes>
+        <GenerateDependencyFile Condition=" '$(GameVersion)' == '1.7' ">false</GenerateDependencyFile>
+        <CopyLocalLockFileAssemblies Condition=" '$(GameVersion)' == '1.7' ">false</CopyLocalLockFileAssemblies>
     </PropertyGroup>
 
     <!-- Define version constants based on GameVersion -->
@@ -31,9 +34,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Reference Include="System.Net.Http" Private="false" />
-        <PackageReference Include="Lib.Harmony.Ref" Version="2.*" PrivateAssets="all"/>
-        <PackageReference Include="PolySharp" Version="1.16.0" PrivateAssets="all" />
+        <Reference Include="System.Net.Http" Private="false" Condition=" '$(GameVersion)' != '1.7' " />
+        <PackageReference Include="Lib.Harmony.Ref" Version="2.*" PrivateAssets="all" Condition=" '$(GameVersion)' != '1.7' " />
+        <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.13" ExcludeAssets="runtime" PrivateAssets="all" Condition=" '$(GameVersion)' == '1.7' " />
+        <PackageReference Include="PolySharp" Version="1.16.0" PrivateAssets="all" Condition=" '$(GameVersion)' != '1.7' " />
         <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
             <_Parameter1>RimTalk.Tests</_Parameter1>
         </AssemblyAttribute>
@@ -42,7 +46,8 @@
     <!-- Use reference assemblies by default (for other users and CI) -->
     <ItemGroup Condition=" '$(UseLocalDlls)' != 'true' ">
         <!-- Core RimWorld & UnityEngine libraries -->
-        <PackageReference Include="Krafs.Rimworld.Ref" Version="$(GameVersion).*-*" PrivateAssets="all" />
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="$(GameVersion).*-*" PrivateAssets="all" Condition=" '$(GameVersion)' != '1.7' " />
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" ExcludeAssets="runtime" PrivateAssets="all" Condition=" '$(GameVersion)' == '1.7' " />
     </ItemGroup>
 
     <!-- Reference actual game assemblies when UseLocalDlls is enabled -->
